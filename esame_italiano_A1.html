@@ -186,8 +186,9 @@ m("Voi ____ (lavorare) in banca.",["lavorate","lavorano","lavorete","lavoro"],0,
 ]}
 ];
 
+/* TRADUZIONI DEGLI ARGOMENTI */
 const topicBn={
-"Suoni dolci e duri (C, G, SC)":"কোমল ও কঠিন উচ্চারণ (C, G, SC)",
+"Suoni dolci e duri (C, G, SC)":"মিষ্টি উচ্চারণ ও শক্ত উচ্চারণ (C, G, SC)",
 "Giorni della settimana e mesi dell’anno":"সপ্তাহের দিন ও বছরের মাস",
 "I numeri da 1 a 100.000":"১ থেকে ১,০০,০০০ পর্যন্ত সংখ্যা",
 "Come si forma il NON":"NON দিয়ে নেতিবাচক বাক্য তৈরি",
@@ -201,6 +202,7 @@ const topicBn={
 "Verbi in -ARE, -ERE, -IRE al presente":"বর্তমান কালে -ARE, -ERE, -IRE ক্রিয়া"
 };
 
+/* TRADUZIONI DELLE DOMANDE */
 const BNQ=[
 ["এই শব্দগুলোর মধ্যে কোনটিতে C-এর কোমল উচ্চারণ আছে?","এই শব্দগুলোর মধ্যে কোনটিতে G-এর কঠিন উচ্চারণ আছে?","“giorno” শব্দে I অক্ষরটি…","কোন অক্ষর-সমষ্টির উচ্চারণ কোমল?","E এবং I-এর আগে C-এর কঠিন উচ্চারণ পেতে কী লেখা হয়?"],
 ["মঙ্গলবারের পর কোন দিন আসে?","রবিবারের আগের দিন কোনটি?","আগস্টের পর কোন মাস আসে?","বছরের প্রথম মাস কোনটি?","আজ বৃহস্পতিবার। পরশু কী বার হবে?","মে মাসের আগে কোন মাস আসে?"],
@@ -216,6 +218,7 @@ const BNQ=[
 ["আমি ____ ইতালীয় ভাষায় কথা বলি। (parlare)","তুমি ____ কফি। (prendere)","আমরা অনেক ____। (dormire)","তারা একটি বই ____। (leggere)","তোমরা ব্যাংকে ____। (lavorare)"]
 ];
 
+/* SPIEGAZIONI IN BENGALESE */
 const BNE=[
 ["CE-এর উচ্চারণ কোমল।","GA, GO, GU-এর উচ্চারণ কঠিন।","GIA, GIO, GIU-তে I অক্ষরটি G-এর কোমল উচ্চারণ বোঝাতে সাহায্য করে।","SCE এবং SCI-এর উচ্চারণ কোমল।","CHE এবং CHI-তে H অক্ষরটি C-এর কঠিন উচ্চারণ বজায় রাখে।"],
 ["মঙ্গলবারের পর বুধবার আসে।","রবিবারের আগে শনিবার আসে।","আগস্ট, সেপ্টেম্বর, অক্টোবর।","জানুয়ারি বছরের প্রথম মাস।","আগামীকাল শুক্রবার, পরশু শনিবার।","মে মাসের আগে এপ্রিল আসে।"],
@@ -231,7 +234,7 @@ const BNE=[
 ["IO-এর সঙ্গে: parl-o।","TU-এর সঙ্গে: prend-i।","NOI-এর সঙ্গে: dorm-iamo।","LORO-এর সঙ্গে: leggono।","VOI-এর সঙ্গে: lavor-ate।"]
 ];
 
-/* TRADUZIONI DELLE RISPOSTE: SOLO NELLA CORREZIONE */
+/* TRADUZIONI DELLE RISPOSTE PER LA CORREZIONE */
 const OPTION_BN={
 "cane":"কুকুর","cena":"রাতের খাবার","chiave":"চাবি","come":"কীভাবে",
 "gelato":"আইসক্রিম","giorno":"দিন","gatto":"বিড়াল","gita":"ভ্রমণ",
@@ -289,7 +292,7 @@ const OPTION_BN={
 "lavorate":"তোমরা কাজ করো","lavorano":"তারা কাজ করে","lavorete":"ভুল ক্রিয়ারূপ","lavoro":"আমি কাজ করি"
 };
 
-/* AGGIUNGE LE TRADUZIONI ALLE DOMANDE */
+/* AGGIUNGE LE TRADUZIONI */
 D.forEach((section,si)=>{
 section.q.forEach((q,qi)=>{
 q.bt=BNQ[si][qi]||"";
@@ -316,7 +319,7 @@ function escapeHTML(s){
 return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
 }
 
-/* INIZIALIZZAZIONE: NESSUNO SHUFFLE */
+/* INIZIALIZZAZIONE: DOMANDE E RISPOSTE NON VENGONO MESCOLATE */
 function init(){
 Q=[];
 
