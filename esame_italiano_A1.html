@@ -319,12 +319,30 @@ function escapeHTML(s){
 return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
 }
 
-/* INIZIALIZZAZIONE: DOMANDE E RISPOSTE NON VENGONO MESCOLATE */
+/* INIZIALIZZAZIONE:
+   LE DOMANDE RESTANO IN ORDINE.
+   SOLO LE RISPOSTE VENGONO MESCOLATE. */
 function init(){
 Q=[];
 
 D.forEach(section=>{
 section.q.forEach(q=>{
+
+/* Creo le opzioni mantenendo insieme:
+   testo italiano, traduzione bengalese e risposta corretta. */
+const opzioni=q.o.map((option,i)=>({
+t:option,
+bn:q.bo[i]||"",
+ok:i===q.c
+}));
+
+/* Mescolamento casuale Fisher-Yates */
+for(let i=opzioni.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[opzioni[i],opzioni[j]]=[opzioni[j],opzioni[i]];
+}
+
+/* Inserisco la domanda senza cambiare il suo ordine */
 Q.push({
 t:section.t,
 bt:topicBn[section.t]||"",
@@ -333,12 +351,9 @@ bq:q.bt,
 e:q.e,
 be:q.be,
 sw:q.sw,
-o:q.o.map((option,i)=>({
-t:option,
-bn:q.bo[i]||"",
-ok:i===q.c
-}))
+o:opzioni
 });
+
 });
 });
 
