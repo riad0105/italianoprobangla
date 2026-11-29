@@ -204,7 +204,7 @@ const topicBn={
 
 /* TRADUZIONI DELLE DOMANDE */
 const BNQ=[
-["এই শব্দগুলোর মধ্যে কোনটিতে C-এর কোমল উচ্চারণ আছে?","এই শব্দগুলোর মধ্যে কোনটিতে G-এর কঠিন উচ্চারণ আছে?","“giorno” শব্দে I অক্ষরটি…","কোন অক্ষর-সমষ্টির উচ্চারণ কোমল?","E এবং I-এর আগে C-এর কঠিন উচ্চারণ পেতে কী লেখা হয়?"],
+["এই শব্দগুলোর মধ্যে কোনটিতে C-এর মিষ্টি উচ্চারণ আছে?","এই শব্দগুলোর মধ্যে কোনটিতে G-এর শক্ত উচ্চারণ আছে?","“giorno” শব্দে I অক্ষরটি…","কোন অক্ষর-সমষ্টির উচ্চারণ মিষ্টি?","E এবং I-এর আগে C-এর শক্ত উচ্চারণ পেতে কী লেখা হয়?"],
 ["মঙ্গলবারের পর কোন দিন আসে?","রবিবারের আগের দিন কোনটি?","আগস্টের পর কোন মাস আসে?","বছরের প্রথম মাস কোনটি?","আজ বৃহস্পতিবার। পরশু কী বার হবে?","মে মাসের আগে কোন মাস আসে?"],
 ["১৭ কীভাবে লেখা হয়?","৪৮ কীভাবে লেখা হয়?","১৫ + ২৫ কত হয়?","১,০০০ কীভাবে লেখা হয়?","২০,০০০ কীভাবে লেখা হয়?","১,০০,০০০ কীভাবে লেখা হয়?","৩৬ কীভাবে লেখা হয়?"],
 ["একটি বাক্যে “non” কোথায় বসে?","কোন বাক্যটি সঠিক?","শূন্যস্থান পূরণ করো: আমি ____ ক্লান্ত।","“তুমি কি ইতালীয়?”—নেতিবাচক উত্তর কোনটি সঠিক?","“আমরা পিৎজা খাই”—এর নেতিবাচক বাক্য কোনটি?","শূন্যস্থান পূরণ করো: তারা রোমে ____ থাকে।"],
@@ -220,7 +220,7 @@ const BNQ=[
 
 /* SPIEGAZIONI IN BENGALESE */
 const BNE=[
-["CE-এর উচ্চারণ কোমল।","GA, GO, GU-এর উচ্চারণ কঠিন।","GIA, GIO, GIU-তে I অক্ষরটি G-এর কোমল উচ্চারণ বোঝাতে সাহায্য করে।","SCE এবং SCI-এর উচ্চারণ কোমল।","CHE এবং CHI-তে H অক্ষরটি C-এর কঠিন উচ্চারণ বজায় রাখে।"],
+["CE-এর উচ্চারণ মিষ্টি।","GA, GO, GU-এর উচ্চারণ শক্ত।","GIA, GIO, GIU-তে I অক্ষরটি G-এর মিষ্টি উচ্চারণ বোঝাতে সাহায্য করে।","SCE এবং SCI-এর উচ্চারণ মিষ্টি।","CHE এবং CHI-তে H অক্ষরটি C-এর শক্ত উচ্চারণ বজায় রাখে।"],
 ["মঙ্গলবারের পর বুধবার আসে।","রবিবারের আগে শনিবার আসে।","আগস্ট, সেপ্টেম্বর, অক্টোবর।","জানুয়ারি বছরের প্রথম মাস।","আগামীকাল শুক্রবার, পরশু শনিবার।","মে মাসের আগে এপ্রিল আসে।"],
 ["১৭ = diciassette।","৪৮ ইতালীয় ভাষায় quarantotto লেখা হয়, একসঙ্গে।","১৫ + ২৫ = ৪০ = quaranta।","১,০০০ = mille।","২০,০০০ = ventimila, একসঙ্গে লেখা হয়।","১,০০,০০০ = centomila।","৩৬ = trentasei, একসঙ্গে লেখা হয়।"],
 ["NON ক্রিয়াপদের আগে বসে।","সাধারণ গঠন: কর্তা + non + ক্রিয়া।","Io non sono stanco.","No, non sono italiano.","Noi non mangiamo la pizza.","Loro non abitano a Roma."],
@@ -320,16 +320,18 @@ return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&g
 }
 
 /* INIZIALIZZAZIONE:
-   LE DOMANDE RESTANO IN ORDINE.
-   SOLO LE RISPOSTE VENGONO MESCOLATE. */
+   LE DOMANDE RESTANO NELL'ORDINE ORIGINALE.
+   SOLO LE RISPOSTE VENGONO MESCOLATE CASUALMENTE. */
 function init(){
 Q=[];
 
 D.forEach(section=>{
 section.q.forEach(q=>{
 
-/* Creo le opzioni mantenendo insieme:
-   testo italiano, traduzione bengalese e risposta corretta. */
+/* Creo le risposte mantenendo insieme:
+   - testo italiano
+   - traduzione bengalese
+   - indicazione della risposta corretta */
 const opzioni=q.o.map((option,i)=>({
 t:option,
 bn:q.bo[i]||"",
@@ -342,7 +344,8 @@ const j=Math.floor(Math.random()*(i+1));
 [opzioni[i],opzioni[j]]=[opzioni[j],opzioni[i]];
 }
 
-/* Inserisco la domanda senza cambiare il suo ordine */
+/* La domanda mantiene la sua posizione.
+   Cambia soltanto l'ordine delle quattro risposte. */
 Q.push({
 t:section.t,
 bt:topicBn[section.t]||"",
